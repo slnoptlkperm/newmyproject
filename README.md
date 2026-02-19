@@ -54,3 +54,31 @@ dotnet build LocalExpenses.sln
    (`https://api.nuget.org/v3/index.json`).
 
 В репозитории добавлены `global.json` (фиксация SDK на .NET 8) и `NuGet.config` (явный источник nuget.org), чтобы избежать подобных проблем.
+
+
+## Решение проблемы MSB4236 / не найден `Microsoft.NET.Sdk.Web`
+
+Если Visual Studio показывает ошибки вида `MSB4236`, `MSB4276` или
+«не удалось разрешить пакет SDK Microsoft.NET.Sdk.Web», это означает, что локально
+не найден установленный .NET SDK (или VS не видит его корректно).
+
+Проверьте по шагам:
+
+1. Установите **.NET SDK 8+** (или новее) с официального сайта .NET.
+2. В Visual Studio Installer установите workload:
+   - **ASP.NET and web development**
+3. В терминале проверьте:
+
+```bash
+dotnet --info
+dotnet --list-sdks
+```
+
+4. Если SDK установлен, но VS всё равно не видит его:
+   - закройте Visual Studio
+   - удалите папки `.vs`, `bin`, `obj`
+   - откройте решение снова и выполните Restore
+
+5. В репозитории `global.json` настроен с `rollForward: latestMajor`, поэтому
+   при отсутствии именно `8.0.100` будет использована более новая доступная SDK.
+
