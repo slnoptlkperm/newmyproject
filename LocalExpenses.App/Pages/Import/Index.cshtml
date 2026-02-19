@@ -1,0 +1,24 @@
+@page
+@model LocalExpenses.App.Pages.Import.IndexModel
+<h2>Import</h2>
+<form method="post" enctype="multipart/form-data" asp-page-handler="Preview">
+    <input type="file" name="upload" accept=".xlsx,.pdf" />
+    <button>Preview</button>
+</form>
+<p style="color:red">@Model.Error</p>
+@if (Model.Preview != null)
+{
+    <p>Source: @Model.Preview.Source | Account: @Model.Preview.AccountNumber | Period: @Model.Preview.PeriodStart?.ToString("dd.MM.yyyy") - @Model.Preview.PeriodEnd?.ToString("dd.MM.yyyy") | Currency: @Model.Preview.Currency</p>
+    <form method="post" asp-page-handler="Import">
+        <input type="hidden" name="key" value="@Model.Key" />
+        <button>Импортировать</button>
+    </form>
+    <table>
+    <tr><th>Date</th><th>Code</th><th>Description</th><th>Amount</th></tr>
+    @foreach (var op in Model.Preview.Operations.Take(50)) {<tr><td>@op.OperationDate</td><td>@op.ExternalCode</td><td>@op.Description</td><td>@op.Amount</td></tr>}
+    </table>
+}
+@if (Model.Result != null)
+{
+    <p>Added: @Model.Result.AddedCount | Duplicates: @Model.Result.SkippedDuplicatesCount | Errors: @Model.Result.ErrorsCount</p>
+}

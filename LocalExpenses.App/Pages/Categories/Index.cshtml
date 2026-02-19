@@ -1,0 +1,13 @@
+@page
+@model LocalExpenses.App.Pages.Categories.IndexModel
+<h2>Categories</h2>
+<form method="post">
+<input asp-for="Input.Name" placeholder="Name"/>
+<input asp-for="Input.Keywords" placeholder="Keywords"/>
+<button>Add</button>
+</form>
+<table>
+@foreach (var c in Model.Items) {
+<tr><td>@c.Name</td><td>@c.Keywords</td><td><form method="post" asp-page-handler="Delete"><input type="hidden" name="id" value="@c.Id"/><button>Delete</button></form></td></tr>
+}
+</table>
