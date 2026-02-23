@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LocalExpenses</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">Dashboard</a> |
+        <a href="/Transactions">Transactions</a> |
+        <a href="/Categories">Categories</a> |
+        <a href="/Import">Import</a> |
+        <a href="/Settings">Settings</a>
+    </nav>
+</header>
+<main class="container">@RenderBody()</main>
+</body>
+</html>

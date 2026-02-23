@@ -1,0 +1,30 @@
+@page
+@model LocalExpenses.App.Pages.Transactions.IndexModel
+<h2>Transactions</h2>
+<form method="get">
+    <input type="month" name="month" value="@Model.Month" />
+    <select name="source"><option value="">Все источники</option>@foreach (var s in Model.Sources) { <option selected="@(Model.Source==s)" value="@s">@s</option> }</select>
+    <input name="q" placeholder="Поиск" value="@Model.Query" />
+    <button>Фильтр</button>
+    <a href="/Transactions?handler=Export&month=@Model.Month&source=@Model.Source&q=@Model.Query">Export CSV</a>
+</form>
+
+<form method="post">
+    <h4>Добавить вручную</h4>
+    <input asp-for="Input.OperationDate" type="date" />
+    <input asp-for="Input.Amount" />
+    <input asp-for="Input.Description" placeholder="Описание" />
+    <button type="submit">Сохранить</button>
+</form>
+
+<table>
+<tr><th>Date</th><th>Amount</th><th>Description</th><th>Source</th><th></th></tr>
+@foreach (var t in Model.Items) {
+<tr>
+<td>@t.OperationDate.ToString("dd.MM.yyyy")</td><td>@t.Amount</td><td>@t.Description</td><td>@t.Source</td>
+<td>
+<form method="post" asp-page-handler="Delete"><input type="hidden" name="id" value="@t.Id"/><button>Delete</button></form>
+</td>
+</tr>
+}
+</table>

@@ -1,0 +1,9 @@
+@page
+@model LocalExpenses.App.Pages.Auth.LoginModel
+<h2>@(Model.IsSetupRequired ? "Первичная настройка" : "Вход")</h2>
+<form method="post">
+    <label>Мастер-пароль</label><br/>
+    <input type="password" asp-for="Password" />
+    <button type="submit">@(Model.IsSetupRequired ? "Установить" : "Войти")</button>
+</form>
+<p style="color:red">@Model.Error</p>
